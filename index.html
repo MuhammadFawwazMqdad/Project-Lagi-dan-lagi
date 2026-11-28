@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Teh Hanaa:3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p>Assalamu’alaikum warahmatullahi wabarakatuh</p>
+  <h1>Untuk <span id="nama"></span></h1>
+
+  <button class="lantern" id="lantern" aria-label="Nyalakan lentera untuk membuka pesan">
+    <svg viewBox="0 0 120 200" aria-hidden="true">
+      <defs><radialGradient id="g"><stop offset="0" stop-color="#FFD36B" stop-opacity=".55"/><stop offset="1" stop-color="#FFD36B" stop-opacity="0"/></radialGradient></defs>
+      <circle class="glow" cx="60" cy="98" r="110" fill="url(#g)"/>
+      <line x1="60" y1="-40" x2="60" y2="28" stroke="#E8B64C" stroke-width="2"/>
+      <circle cx="60" cy="32" r="5" fill="none" stroke="#E8B64C" stroke-width="3"/>
+      <path d="M36 58 Q60 28 84 58Z" fill="#E8B64C"/>
+      <rect x="34" y="56" width="52" height="8" rx="3" fill="#C9962E"/>
+      <path class="glass" d="M40 64H80L90 122Q60 136 30 122Z" stroke="#E8B64C" stroke-width="3"/>
+      <path d="M50 66L46 126M70 66L74 126M60 66V130" stroke="#C9962E" stroke-width="2.5" opacity=".7"/>
+      <path class="flame" d="M60 90C70 100 70 112 60 118C50 112 50 100 60 90Z" fill="#FFF6D6"/>
+      <rect x="36" y="124" width="48" height="9" rx="3" fill="#C9962E"/>
+      <path d="M50 133H70L60 154Z" fill="#E8B64C"/>
+    </svg>
+  </button>
+  <p class="hint">Ketuk lentera untuk membuka pesan</p>
+</header>
+
+<div id="isi" hidden>
+<main>
+  <section>
+    <h2>Sedikit kata dari hati</h2>
+    <div id="pesan"></div>
+  </section>
+
+  <section>
+    <h2>Yang kuingat tentangmu</h2>
+    <p class="sub">Ketuk kartu untuk membaliknya.</p>
+    <div class="grid" id="kartu"></div>
+  </section>
+
+  <div class="hadis">
+    <p class="ar" lang="ar">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+    <p>Sebaik-baik kalian adalah orang yang belajar Al-Qur’an dan mengajarkannya.</p>
+    <small>HR. Bukhari</small>
+  </div>
+
+  <section>
+    <h2>Kartu doa untukmu</h2>
+    <button class="btn" id="doaBtn">Ambil kartu doa</button>
+    <p class="doaOut" id="doaOut" aria-live="polite">Ketuk tombol di atas.</p>
+  </section>
+</main>
+<footer>
+  <p style="margin:0 0 .25rem">Dengan penuh terima kasih,</p>
+  <p class="display" id="pengirim"></p>
+</footer>
+</div>
+
+<script>
+const CONFIG = {
+  namaGuru: "Teh Hanaaa",
+  namaPengirim: "Fawwaz",
+  pesan: [
+    "Terima kasih sudah menjadi guru yang mengenalkan anak-anak kepada Allah dengan penuh kasih.",
+    "Aku tau mengajar anak seusia mereka tidak selalu mudah, banyak pertanyaan, banyak tingkah, dan banyak energi. Tapi teteh tetap tenang dan hangat.",
+  ],
+  kartu: [
+    { judul: "Sabar",   isi: "Menghadapi satu kelas anak-anak dengan senyum itu tidak mudah, tapi teteh melakukannya setiap hari." },
+    { judul: "Teladan", isi: "Anak-anak belajar akhlak bukan hanya dari kata-kata, tapi dari melihat teteh setiap hari." },
+    { judul: "Ikhlas",  isi: "Semoga setiap huruf hijaiyah yang teteh ajarkan menjadi ilmu yang bermanfaat dan pahala yang terus mengalir. Aamiin" },
+    { judul: "Semangat", isi: "Semangat bimbelnya yaw:3 Semoga di tes masuk nanti lulus!" }
+  ],
+  doa: [
+    "Semoga lelahnya teteh hari ini menjadi lillah.",
+    "Semoga Allah mudahkan semua urusan teteh, seperti teteh memudahkan anak-anak belajar.",
+    "Semoga murid-murid teteh tumbuh menjadi anak yang saleh dan salehah, dan teteh ikut kebagian pahalanya.",
+    "Semoga Allah menjaga kesehatan teteh dan melapangkan rezeki teteh.",
+    "Semoga hati teteh selalu tenang, sekalipun kelas sedang ramai-ramainya.",
+    "Semoga setiap ilmu yang kamu tanam menjadi cahaya untuk mereka kelak.",
+    "Jangan lupa istirahat yaaw. Guru yang bahagia melahirkan murid yang bahagia."
+  ]
+};
+const $ = s => document.querySelector(s);
+document.title = "Untuk " + CONFIG.namaGuru;
+$("#nama").textContent = CONFIG.namaGuru;
+$("#pengirim").textContent = CONFIG.namaPengirim;
+CONFIG.pesan.forEach(t => { const p = document.createElement("p"); p.textContent = t; $("#pesan").appendChild(p); });
+CONFIG.kartu.forEach(k => {
+  const b = document.createElement("button");
+  b.className = "flip"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = '<span class="inner"><span class="face front"></span><span class="face back"></span></span>';
+  b.querySelector(".front").textContent = k.judul;
+  b.querySelector(".back").textContent = k.isi;
+  b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+  $("#kartu").appendChild(b);
+});
+
+const hero = $("#hero"), lantern = $("#lantern");
+lantern.addEventListener("click", () => {
+  if (lantern.classList.contains("lit")) return;
+  lantern.classList.add("lit");
+  lantern.setAttribute("aria-label", "Lentera menyala");
+  $("#isi").hidden = false;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.className = "spark"; s.textContent = "✦";
+      s.style.left = (20 + Math.random() * 60) + "%";
+      s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+      s.style.animationDelay = (Math.random() * 0.6) + "s";
+      s.style.fontSize = (0.8 + Math.random() * 1.2) + "rem";
+      hero.appendChild(s);
+      setTimeout(() => s.remove(), 3200);
+    }
+  }
+  setTimeout(() => $("#isi").scrollIntoView({ behavior: "smooth" }), 1100);
+});
+
+let last = -1;
+$("#doaBtn").addEventListener("click", () => {
+  let i; do { i = Math.floor(Math.random() * CONFIG.doa.length); } while (i === last && CONFIG.doa.length > 1);
+  last = i; $("#doaOut").textContent = CONFIG.doa[i];
+  $("#doaBtn").textContent = "Ambil kartu lagi";
+});
+</script>
+</body>
+</html>
